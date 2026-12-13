@@ -1,5 +1,5 @@
 /* ============================================
-   APP LAYOUT & NAVIGATION
+   APP SHELL - ARCADE HUD
    ============================================ */
 
 .app {
@@ -7,6 +7,36 @@
   display: flex;
   flex-direction: column;
   background: var(--color-bg-primary);
+  position: relative;
+}
+
+/* Ambient glow behind the header */
+.app::before {
+  content: "";
+  position: fixed;
+  top: -240px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 85, 247, 0.22) 0%,
+    rgba(99, 102, 241, 0.1) 40%,
+    transparent 70%
+  );
+  filter: blur(20px);
+}
+
+[data-theme="light"] .app::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 85, 247, 0.14) 0%,
+    rgba(99, 102, 241, 0.06) 40%,
+    transparent 70%
+  );
 }
 
 /* ============================================
@@ -14,45 +44,55 @@
    ============================================ */
 
 .app-header {
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  padding: var(--space-md) 0;
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  backdrop-filter: blur(10px);
+  padding: var(--space-md) 0;
   background: var(--glass-bg);
-  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 rgba(168, 85, 247, 0.14),
+    0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
 .header-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-lg);
 }
+
+/* ---- Logo ---- */
 
 .app-logo {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  font-family: var(--font-display);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
-  background: linear-gradient(135deg, hsl(220, 83%, 53%) 0%, hsl(159, 84%, 39%) 100%);
+  letter-spacing: -0.03em;
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .app-logo svg {
-  width: 32px;
-  height: 32px;
-  color: var(--color-primary);
+  width: 28px;
+  height: 28px;
+  color: var(--xp-gold);
   -webkit-text-fill-color: initial;
+  filter: drop-shadow(0 0 10px var(--xp-gold-glow));
+  transform: rotate(-8deg);
 }
+
+/* ---- Nav ---- */
 
 .nav-menu {
   display: flex;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   list-style: none;
 }
 
@@ -61,94 +101,160 @@
 }
 
 .nav-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-lg);
-  border-radius: var(--radius-lg);
+  padding: 0.55rem var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
   color: var(--color-text-secondary);
-  font-weight: var(--font-weight-medium);
-  transition: all var(--transition-fast);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
+  transition: color var(--transition-fast),
+    background var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transform: translateX(-50%);
+  transition: width var(--transition-base), transform var(--transition-base);
+  border-radius: var(--radius-full);
 }
 
 .nav-link:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface-hover);
   color: var(--color-text-primary);
+  border-color: var(--color-border);
+  transform: translateY(-1px);
+}
+
+.nav-link:hover::after {
+  width: 60%;
 }
 
 .nav-link.active {
   background: var(--gradient-primary);
-  color: white;
-  -webkit-text-fill-color: initial;
+  color: #241a00;
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(255, 197, 61, 0.28);
+}
+
+.nav-link.active::after {
+  width: 80%;
+}
+
+.nav-link.active svg {
+  color: #241a00;
 }
 
 .nav-link svg {
-  width: 20px;
-  height: 20px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
 }
+
+/* ---- Header actions ---- */
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 
 .theme-toggle {
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  padding: var(--space-sm);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: var(--space-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .theme-toggle:hover {
-  background: var(--color-bg-tertiary);
-  transform: scale(1.05);
+  background: var(--color-surface-hover);
+  border-color: var(--arcade-violet);
+  color: var(--xp-gold);
+  transform: translateY(-1px);
 }
 
 .theme-toggle svg {
-  width: 20px;
-  height: 20px;
-  color: var(--color-text-primary);
+  width: 18px;
+  height: 18px;
 }
 
 /* ============================================
-   MAIN CONTENT AREA
+   MAIN CONTENT
    ============================================ */
 
 .app-main {
   flex: 1;
-  padding: var(--space-2xl) 0;
+  padding: var(--space-xl) 0 var(--space-3xl);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* View transition animation */
+.app-main > .container > * {
+  animation: fadeIn 300ms ease-out;
 }
 
 .page-header {
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
 }
 
 .page-title {
+  font-family: var(--font-display);
   font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-extrabold);
-  margin-bottom: var(--space-sm);
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-primary);
 }
 
 .page-subtitle {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   color: var(--color-text-secondary);
   margin-bottom: 0;
 }
 
 /* ============================================
-   RESPONSIVE DESIGN
+   RESPONSIVE
    ============================================ */
+
+@media (max-width: 900px) {
+  .header-content {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .nav-menu {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .nav-link {
+    padding: 0.5rem var(--space-sm);
+    font-size: var(--font-size-xs);
+  }
+}
 
 @media (max-width: 768px) {
   .app-header {
@@ -160,37 +266,28 @@
   }
 
   .app-logo svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .nav-menu {
-    gap: 0;
-  }
-
-  .nav-link {
-    padding: var(--space-sm) var(--space-md);
-    font-size: var(--font-size-sm);
+    width: 22px;
+    height: 22px;
   }
 
   .nav-link span {
     display: none;
   }
 
+  .nav-link {
+    padding: 0.5rem 0.65rem;
+  }
+
   .nav-link svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   .app-main {
-    padding: var(--space-lg) 0;
+    padding: var(--space-lg) 0 var(--space-2xl);
   }
 
   .page-title {
     font-size: var(--font-size-2xl);
-  }
-
-  .page-subtitle {
-    font-size: var(--font-size-base);
   }
 }

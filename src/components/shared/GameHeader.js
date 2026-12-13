@@ -1,55 +1,87 @@
-import React from 'react';
-import { useGamification } from '../../contexts/GamificationContext';
-import { Trophy, Zap, Flame, Coins } from 'lucide-react';
-import './GameHeader.css';
+import React from "react";
+import { useGamification } from "../../contexts/GamificationContext";
+import { Trophy, Zap, Flame, Coins, ArrowRight } from "lucide-react";
+import "./GameHeader.css";
 
 const GameHeader = () => {
-  const { level, xp, streak, coins, getLevelProgress, getXPToNextLevel } = useGamification();
+  const {
+    level,
+    levelTitle,
+    xp,
+    streak,
+    coins,
+    getLevelProgress,
+    getXPToNextLevel,
+  } = useGamification();
+
   const progress = getLevelProgress();
+  const toNext = getXPToNextLevel();
 
   return (
     <div className="game-header">
-      <div className="game-stats">
-        <div className="game-stat level-stat">
-          <div className="stat-icon level-icon">
-            <Trophy size={20} />
+      <div className="game-hud">
+        {/* Level */}
+        <div className="hud-chip hud-level">
+          <div className="hud-icon">
+            <Trophy size={16} />
           </div>
-          <div className="stat-info">
-            <span className="stat-label">Level</span>
-            <span className="stat-value">{level}</span>
-          </div>
-        </div>
-
-        <div className="game-stat xp-stat">
-          <div className="stat-icon xp-icon">
-            <Zap size={20} />
-          </div>
-          <div className="stat-info">
-            <span className="stat-label">XP</span>
-            <span className="stat-value">{xp}</span>
-          </div>
-          <div className="xp-bar-container">
-            <div className="xp-bar" style={{ width: `${progress}%` }}></div>
+          <div className="hud-body">
+            <span className="hud-label">Level {level}</span>
+            <span className="hud-value">{levelTitle}</span>
           </div>
         </div>
 
-        <div className="game-stat streak-stat">
-          <div className="stat-icon streak-icon">
-            <Flame size={20} />
+        {/* XP bar */}
+        <div className="hud-xp">
+          <div className="hud-xp-top">
+            <span className="hud-xp-label">
+              <Zap size={13} />
+              {xp.toLocaleString()} XP
+            </span>
+            <span className="hud-xp-next">
+              {toNext > 0 ? (
+                <>
+                  {toNext.toLocaleString()} to go
+                  <ArrowRight size={12} />
+                </>
+              ) : (
+                "Max"
+              )}
+            </span>
           </div>
-          <div className="stat-info">
-            <span className="stat-label">Streak</span>
-            <span className="stat-value">{streak}🔥</span>
+          <div
+            className="hud-xp-track"
+            role="progressbar"
+            aria-valuenow={Math.round(progress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Level ${level} progress`}
+          >
+            <div className="hud-xp-fill" style={{ width: `${progress}%` }}>
+              <span className="hud-xp-shine" />
+            </div>
           </div>
         </div>
 
-        <div className="game-stat coins-stat">
-          <div className="stat-icon coins-icon">
-            <Coins size={20} />
+        {/* Streak */}
+        <div className="hud-chip hud-streak">
+          <div className="hud-icon">
+            <Flame size={16} />
           </div>
-          <div className="stat-info">
-            <span className="stat-label">Coins</span>
-            <span className="stat-value">{coins}</span>
+          <div className="hud-body">
+            <span className="hud-label">Streak</span>
+            <span className="hud-value num">{streak}</span>
+          </div>
+        </div>
+
+        {/* Coins */}
+        <div className="hud-chip hud-coins">
+          <div className="hud-icon">
+            <Coins size={16} />
+          </div>
+          <div className="hud-body">
+            <span className="hud-label">Coins</span>
+            <span className="hud-value num">{coins.toLocaleString()}</span>
           </div>
         </div>
       </div>

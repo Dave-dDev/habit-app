@@ -1,0 +1,16 @@
+/* ============================================
+   CONFETTI - Celebration effect
+   ============================================ */
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-canvas {
+    display: none;
+  }
+}

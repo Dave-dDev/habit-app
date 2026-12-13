@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { useSubscriptions } from '../../contexts/SubscriptionContext';
+import { useGamification } from '../../contexts/GamificationContext';
 import { parseBankStatement } from '../../utils/bankParser';
 import Button from '../shared/Button';
 import LoadingSpinner from '../shared/LoadingSpinner';
@@ -8,6 +9,7 @@ import './BankImport.css';
 
 const BankImport = ({ onClose, onImportComplete }) => {
   const { addSubscriptions } = useSubscriptions();
+  const { awardAction, markImported } = useGamification();
   const [dragActive, setDragActive] = useState(false);
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -99,6 +101,8 @@ const BankImport = ({ onClose, onImportComplete }) => {
     }
 
     addSubscriptions(toImport);
+    awardAction('statement_imported');
+    markImported();
     onImportComplete?.(toImport.length);
     onClose();
   };

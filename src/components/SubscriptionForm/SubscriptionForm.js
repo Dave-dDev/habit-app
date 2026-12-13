@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useSubscriptions } from '../../contexts/SubscriptionContext';
+import { useGamification } from '../../contexts/GamificationContext';
 import Button from '../shared/Button';
 import { subscriptionCategories, billingCycles, currencies, statusOptions } from '../../data/subscriptionData';
 import './SubscriptionForm.css';
 
 const SubscriptionForm = ({ subscription, onClose }) => {
   const { addSubscription, updateSubscription } = useSubscriptions();
+  const { awardAction } = useGamification();
   
   const [formData, setFormData] = useState({
     name: subscription?.name || '',
@@ -63,6 +65,7 @@ const SubscriptionForm = ({ subscription, onClose }) => {
       updateSubscription(subscription.id, subscriptionData);
     } else {
       addSubscription(subscriptionData);
+      awardAction('subscription_added');
     }
     
     onClose();

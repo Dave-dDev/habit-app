@@ -1,0 +1,203 @@
+/* ============================================
+   TOAST STACK - GAME NOTIFICATIONS
+   ============================================ */
+
+.toast-stack {
+  position: fixed;
+  top: 96px;
+  right: var(--space-lg);
+  z-index: var(--z-tooltip);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: min(340px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  pointer-events: auto;
+  animation: toastIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left accent rail */
+.toast::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.toast-xp::before {
+  background: var(--gradient-primary);
+}
+.toast-achievement::before {
+  background: var(--gradient-violet);
+}
+.toast-levelUp::before {
+  background: var(--gradient-primary);
+}
+.toast-streak::before {
+  background: var(--gradient-danger);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ============================================
+   ICON
+   ============================================ */
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.toast-xp .toast-icon {
+  background: var(--gradient-primary);
+  box-shadow: 0 0 16px rgba(255, 197, 61, 0.35);
+}
+
+.toast-achievement .toast-icon {
+  background: var(--gradient-violet);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
+}
+
+.toast-levelUp .toast-icon {
+  background: var(--gradient-primary);
+  box-shadow: 0 0 20px rgba(255, 197, 61, 0.5);
+  animation: glowPulse 1.6s ease-in-out infinite;
+}
+
+.toast-streak .toast-icon {
+  background: var(--gradient-danger);
+  box-shadow: 0 0 16px rgba(255, 77, 109, 0.35);
+}
+
+/* ============================================
+   BODY
+   ============================================ */
+
+.toast-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.toast-eyebrow {
+  font-size: 0.5625rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--arcade-violet);
+}
+
+.toast-levelUp .toast-eyebrow {
+  color: var(--xp-gold);
+}
+
+.toast-streak .toast-eyebrow {
+  color: var(--danger);
+}
+
+.toast-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.toast-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.35;
+}
+
+.toast-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--xp-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   CLOSE
+   ============================================ */
+
+.toast-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.toast-close:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .toast-stack {
+    top: auto;
+    bottom: var(--space-md);
+    right: var(--space-md);
+    left: var(--space-md);
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+  .toast-levelUp .toast-icon {
+    animation: none;
+  }
+}

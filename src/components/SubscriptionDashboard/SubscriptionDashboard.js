@@ -23,7 +23,7 @@ const SubscriptionDashboard = () => {
 
   // eslint-disable-next-line no-unused-vars
   const { deleteSubscription } = useSubscriptions();
-  
+
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
   const [isCancellationModalOpen, setIsCancellationModalOpen] = useState(false);

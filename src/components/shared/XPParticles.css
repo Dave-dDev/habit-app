@@ -1,0 +1,58 @@
+/* ============================================
+   XP PARTICLES - Floating reward indicators
+   ============================================ */
+
+.xp-particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.xp-particle {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  animation: floatUp 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-particle-xp {
+  color: var(--xp-gold);
+  text-shadow: 0 0 12px rgba(255, 197, 61, 0.8),
+    0 0 24px rgba(255, 197, 61, 0.4);
+}
+
+.xp-particle-coin {
+  color: var(--arcade-cyan);
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.8),
+    0 0 24px rgba(34, 211, 238, 0.4);
+}
+
+.xp-particle-achievement {
+  color: var(--arcade-violet);
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.8),
+    0 0 24px rgba(168, 85, 247, 0.4);
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-particle {
+    animation: none;
+    opacity: 0;
+  }
+}

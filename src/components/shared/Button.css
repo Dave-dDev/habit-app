@@ -1,4 +1,6 @@
-/* Button Component Styles */
+/* ============================================
+   BUTTON
+   ============================================ */
 
 .btn {
   display: inline-flex;
@@ -6,59 +8,75 @@
   justify-content: center;
   gap: var(--space-sm);
   padding: var(--space-sm) var(--space-lg);
-  border: none;
-  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   font-family: var(--font-family);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.01em;
   cursor: pointer;
   transition: all var(--transition-fast);
   white-space: nowrap;
   user-select: none;
+  position: relative;
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* Variants */
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* ---- Primary: the XP gold action ---- */
+
 .btn-primary {
   background: var(--gradient-primary);
-  color: white;
-  box-shadow: var(--shadow-md);
+  color: #241a00;
+  box-shadow: 0 4px 16px rgba(255, 197, 61, 0.24);
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 6px 24px rgba(255, 197, 61, 0.4);
   transform: translateY(-2px);
 }
 
 .btn-primary:active:not(:disabled) {
   transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 197, 61, 0.3);
 }
 
+/* ---- Secondary: quiet surface ---- */
+
 .btn-secondary {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface);
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
+  border-color: var(--color-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--color-bg-tertiary);
-  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+  border-color: var(--arcade-violet);
+  color: var(--color-text-primary);
+  transform: translateY(-1px);
 }
 
+/* ---- Danger ---- */
+
 .btn-danger {
-  background: var(--color-danger);
-  color: white;
-  box-shadow: var(--shadow-md);
+  background: var(--gradient-danger);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(255, 77, 109, 0.24);
 }
 
 .btn-danger:hover:not(:disabled) {
-  filter: brightness(1.1);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 6px 24px rgba(255, 77, 109, 0.4);
+  transform: translateY(-2px);
 }
+
+/* ---- Ghost ---- */
 
 .btn-ghost {
   background: transparent;
@@ -66,38 +84,52 @@
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface-hover);
   color: var(--color-text-primary);
 }
 
-/* Sizes */
+/* ---- Sizes ---- */
+
 .btn-small {
-  padding: var(--space-xs) var(--space-md);
-  font-size: var(--font-size-sm);
+  padding: 0.3rem var(--space-md);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-sm);
 }
 
 .btn-medium {
   padding: var(--space-sm) var(--space-lg);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
 }
 
 .btn-large {
   padding: var(--space-md) var(--space-xl);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
 }
 
-/* Full width */
+/* ---- Full width ---- */
+
 .btn-full {
   width: 100%;
 }
 
-/* Icon */
+/* ---- Icon ---- */
+
 .btn-icon {
   display: flex;
   align-items: center;
 }
 
 .btn-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) .btn-icon svg {
+  transform: translateY(-2px);
+}
+
+.btn-small .btn-icon svg {
+  width: 14px;
+  height: 14px;
 }

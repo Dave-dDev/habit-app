@@ -23,6 +23,25 @@ ChartJS.register(
   PointElement
 );
 
+/* Theme Chart.js to match the arcade palette */
+ChartJS.defaults.color = '#a9a3c9';
+ChartJS.defaults.font.family =
+  '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+ChartJS.defaults.font.size = 11;
+ChartJS.defaults.borderColor = 'rgba(42, 36, 82, 0.9)';
+
+/* Arcade chart palette */
+const CHART_COLORS = [
+  '#ffc53d',
+  '#a855f7',
+  '#22d3ee',
+  '#34d399',
+  '#ff4d6d',
+  '#6366f1',
+  '#f472b6',
+  '#fb923c',
+];
+
 const CostAnalytics = () => {
   const { subscriptions, getTotalMonthlyCost, getTotalYearlyCost } = useSubscriptions();
   
@@ -38,35 +57,33 @@ const CostAnalytics = () => {
     labels: categoryBreakdown.map(c => c.category),
     datasets: [{
       data: categoryBreakdown.map(c => c.monthlyCost),
-      backgroundColor: [
-        '#3b82f6',
-        '#10b981',
-        '#f59e0b',
-        '#ef4444',
-        '#8b5cf6',
-        '#06b6d4',
-        '#ec4899',
-        '#6366f1'
-      ],
-      borderWidth: 0
+      backgroundColor: categoryBreakdown.map(
+        (_, i) => CHART_COLORS[i % CHART_COLORS.length]
+      ),
+      borderWidth: 0,
+      hoverOffset: 6
     }]
   };
 
   const categoryChartOptions = {
     responsive: true,
+    maintainAspectRatio: false,
+    cutout: '62%',
     plugins: {
       legend: {
-        position: 'right',
-        labels: {
-          padding: 20,
-          usePointStyle: true
-        }
+        display: false
       },
       tooltip: {
+        backgroundColor: 'rgba(13, 11, 31, 0.95)',
+        borderColor: 'rgba(168, 85, 247, 0.4)',
+        borderWidth: 1,
+        padding: 10,
+        titleColor: '#f4f2ff',
+        bodyColor: '#ffc53d',
         callbacks: {
           label: (context) => {
             const value = context.raw;
-            return `${formatCurrency(value)}/month`;
+            return ` ${formatCurrency(value)}/month`;
           }
         }
       }
@@ -79,29 +96,60 @@ const CostAnalytics = () => {
     datasets: [{
       label: 'Monthly Spending',
       data: spendingTrend.map(t => t.cost),
-      borderColor: '#3b82f6',
-      backgroundColor: 'rgba(59, 130, 246, 0.1)',
+      borderColor: '#ffc53d',
+      backgroundColor: (ctx) => {
+        const { chart } = ctx;
+        if (!chart.chartArea) return 'rgba(255, 197, 61, 0.12)';
+        const g = chart.ctx.createLinearGradient(
+          0,
+          chart.chartArea.top,
+          0,
+          chart.chartArea.bottom
+        );
+        g.addColorStop(0, 'rgba(255, 197, 61, 0.32)');
+        g.addColorStop(1, 'rgba(255, 197, 61, 0)');
+        return g;
+      },
       fill: true,
-      tension: 0.4
+      tension: 0.4,
+      borderWidth: 2.5,
+      pointBackgroundColor: '#ffc53d',
+      pointBorderColor: '#0d0b1f',
+      pointBorderWidth: 2,
+      pointRadius: 4,
+      pointHoverRadius: 6
     }]
   };
 
   const trendChartOptions = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         display: false
       },
       tooltip: {
+        backgroundColor: 'rgba(13, 11, 31, 0.95)',
+        borderColor: 'rgba(255, 197, 61, 0.4)',
+        borderWidth: 1,
+        padding: 10,
+        titleColor: '#f4f2ff',
+        bodyColor: '#ffc53d',
         callbacks: {
-          label: (context) => `${formatCurrency(context.raw)}/month`
+          label: (context) => ` ${formatCurrency(context.raw)}/month`
         }
       }
     },
     scales: {
+      x: {
+        grid: { display: false },
+        ticks: { color: '#6f6894' }
+      },
       y: {
         beginAtZero: true,
+        grid: { color: 'rgba(42, 36, 82, 0.7)' },
         ticks: {
+          color: '#6f6894',
           callback: (value) => formatCurrency(value)
         }
       }
@@ -114,30 +162,45 @@ const CostAnalytics = () => {
     datasets: [{
       label: 'Monthly Cost',
       data: highestCost.map(s => s.monthlyCost),
-      backgroundColor: '#3b82f6',
-      borderRadius: 6
+      backgroundColor: '#a855f7',
+      hoverBackgroundColor: '#ffc53d',
+      borderRadius: 4,
+      barThickness: 22
     }]
   };
 
   const costChartOptions = {
     responsive: true,
+    maintainAspectRatio: false,
     indexAxis: 'y',
     plugins: {
       legend: {
         display: false
       },
       tooltip: {
+        backgroundColor: 'rgba(13, 11, 31, 0.95)',
+        borderColor: 'rgba(168, 85, 247, 0.4)',
+        borderWidth: 1,
+        padding: 10,
+        titleColor: '#f4f2ff',
+        bodyColor: '#ffc53d',
         callbacks: {
-          label: (context) => `${formatCurrency(context.raw)}/month`
+          label: (context) => ` ${formatCurrency(context.raw)}/month`
         }
       }
     },
     scales: {
       x: {
         beginAtZero: true,
+        grid: { color: 'rgba(42, 36, 82, 0.7)' },
         ticks: {
+          color: '#6f6894',
           callback: (value) => formatCurrency(value)
         }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: '#a9a3c9', font: { weight: '600' } }
       }
     }
   };
@@ -185,25 +248,27 @@ const CostAnalytics = () => {
       {/* Charts Grid */}
       <div className="charts-grid">
         {/* Category Breakdown */}
-        <div className="chart-card">
+        <div className="chart-card chart-full">
           <div className="chart-header">
             <PieChart size={20} />
             <h3>Spending by Category</h3>
           </div>
-          <div className="chart-body">
-            {categoryBreakdown.length > 0 ? (
-              <Doughnut data={categoryChartData} options={categoryChartOptions} />
-            ) : (
-              <div className="no-data">No data available</div>
-            )}
-          </div>
-          <div className="chart-footer">
-            {categoryBreakdown.map(cat => (
-              <div key={cat.category} className="category-item">
-                <span className="category-name">{cat.category}</span>
-                <span className="category-cost">{formatCurrency(cat.monthlyCost)}/mo</span>
-              </div>
-            ))}
+          <div className="category-split">
+            <div className="chart-body chart-body-donut">
+              {categoryBreakdown.length > 0 ? (
+                <Doughnut data={categoryChartData} options={categoryChartOptions} />
+              ) : (
+                <div className="no-data">No data available</div>
+              )}
+            </div>
+            <div className="chart-footer">
+              {categoryBreakdown.map(cat => (
+                <div key={cat.category} className="category-item">
+                  <span className="category-name">{cat.category}</span>
+                  <span className="category-cost">{formatCurrency(cat.monthlyCost)}/mo</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
