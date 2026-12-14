@@ -18,11 +18,17 @@
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "server": "cd server && npm start",
+    "dev:server": "cd server && npm run dev",
+    "dev:all": "concurrently \"npm start\" \"npm run dev:server\""
   },
   "eslintConfig": {
     "extends": [

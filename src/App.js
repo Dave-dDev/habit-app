@@ -1,11 +1,12 @@
-import React, { useState } from "react";
-import { SubscriptionProvider, useSubscriptions } from "./contexts/SubscriptionContext";
+import React, { useState, useCallback } from "react";
+import { SubscriptionProvider } from "./contexts/SubscriptionContext";
 import { ThemeProvider, useTheme } from "./contexts/ThemeContext";
 import SubscriptionDashboard from "./components/SubscriptionDashboard/SubscriptionDashboard";
 import CostAnalytics from "./components/CostAnalytics/CostAnalytics";
 import CancellationAssistant from "./components/CancellationAssistant/CancellationAssistant";
 import ReminderSystem from "./components/ReminderSystem/ReminderSystem";
 import ExistingSubscriptions from "./components/ExistingSubscriptions/ExistingSubscriptions";
+import GoogleIntegration from "./components/GoogleIntegration/GoogleIntegration";
 import {
   LayoutDashboard,
   BarChart3,
@@ -15,6 +16,7 @@ import {
   Moon,
   Scissors,
   Grid3X3,
+  Chrome,
 } from "lucide-react";
 import "./App.css";
 
@@ -24,6 +26,7 @@ const NAV = [
   { id: "analytics", label: "Analytics", icon: BarChart3 },
   { id: "cancel", label: "Cancel", icon: XCircle },
   { id: "reminders", label: "Reminders", icon: Bell },
+  { id: "google", label: "Google Sync", icon: Chrome },
 ];
 
 function AppContent() {
@@ -42,6 +45,8 @@ function AppContent() {
         return <ReminderSystem />;
       case "catalog":
         return <ExistingSubscriptions />;
+      case "google":
+        return <GoogleIntegration />;
       default:
         return <SubscriptionDashboard />;
     }

@@ -3,7 +3,7 @@ import { useSubscriptions } from '../../contexts/SubscriptionContext';
 import { serviceCatalog, getServicesByCategory, searchServices, getPopularServices } from '../../data/serviceCatalog';
 import { getServiceIcon } from '../../data/serviceIcons';
 import { calculateNextBillingDate } from '../../data/subscriptionData';
-import { Search, TrendingUp, Filter, ArrowUpRight, X } from 'lucide-react';
+import { Search, TrendingUp, Filter, ArrowUpRight, X, HelpCircle } from 'lucide-react';
 import './ExistingSubscriptions.css';
 
 const ExistingSubscriptions = ({ onClose }) => {
@@ -186,7 +186,29 @@ const ExistingSubscriptions = ({ onClose }) => {
               <div className="service-card-core">
                 <div className="card-top" style={{ '--brand-color': iconData.color }}>
                   <div className="icon-wrapper" style={{ background: iconData.color }}>
-                    <IconComponent size={20} className="service-icon" />
+                    {iconData.url ? (
+                      <img
+                        src={iconData.url}
+                        alt={service.name}
+                        className="service-icon-img"
+                        onError={(e) => {
+                          // Fallback to Lucide icon if CDN fails
+                          if (e.target) {
+                            e.target.style.display = 'none';
+                            const nextSibling = e.target.nextElementSibling;
+                            if (nextSibling) {
+                              nextSibling.style.display = 'flex';
+                            }
+                          }
+                        }}
+                      />
+                    ) : null}
+                    {iconData.icon && (
+                      <IconComponent size={20} className="service-icon" style={{ display: iconData.url ? 'none' : 'flex' }} />
+                    )}
+                    {!iconData.url && !iconData.icon && (
+                      <HelpCircle size={20} className="service-icon" />
+                    )}
                   </div>
                   <div className="card-info">
                     <h3 className="service-name">{service.name}</h3>

@@ -342,6 +342,12 @@
   color: #ffffff;
 }
 
+.service-icon-img {
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+}
+
 .card-info {
   flex: 1;
   min-width: 0;
